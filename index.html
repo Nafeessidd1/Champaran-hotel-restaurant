@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Champaran Villa — Luxury Hotel & Restaurant | Lucknow</title>
+  <meta name="description" content="Experience luxury at Champaran Villa Hotel & Restaurant in Gomtinagar, Lucknow. Book rooms, reserve tables, and celebrate events. Stay · Dine · Celebrate." />
+  <meta name="keywords" content="Champaran Villa, hotel Lucknow, restaurant Gomtinagar, party hall, biryani, luxury hotel" />
+  <meta name="author" content="Champaran Villa" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Champaran Villa — Luxury Hotel & Restaurant" />
+  <meta property="og:description" content="Stay · Dine · Celebrate at Lucknow's finest boutique hotel & restaurant." />
+  <meta property="og:image" content="images/dining-area.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%23d4af37'/><text x='50' y='68' font-size='52' font-family='serif' font-weight='bold' text-anchor='middle' fill='%230a0a0a'>CV</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold:    { DEFAULT: '#d4af37', light: '#f5e6cc', dark: '#b8860b' },
+            dark:    { DEFAULT: '#0a0a0a', secondary: '#111827', card: '#1a1a2e' },
+          },
+          fontFamily: {
+            heading: ['"Playfair Display"', 'serif'],
+            body:    ['"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- AOS Animate on Scroll -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-dark text-white font-body antialiased">
+
+  <!-- ═══════════════ ANNOUNCEMENT BANNER ═══════════════ -->
+  <div id="announcement-banner"></div>
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav id="navbar" class="navbar fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-dark to-gold flex items-center justify-center font-heading font-bold text-dark text-lg">
+            CV
+          </div>
+          <div>
+            <h1 class="text-lg font-heading font-bold text-gold leading-tight">Champaran Villa</h1>
+            <p class="text-[10px] tracking-[3px] uppercase text-gold/60">Hotel & Restaurant</p>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#about" class="nav-link text-sm text-white/80 hover:text-gold">About</a>
+          <a href="#rooms" class="nav-link text-sm text-white/80 hover:text-gold">Rooms</a>
+          <a href="#dining" class="nav-link text-sm text-white/80 hover:text-gold">Dining</a>
+          <a href="#party-hall" class="nav-link text-sm text-white/80 hover:text-gold">Events</a>
+          <a href="#gallery" class="nav-link text-sm text-white/80 hover:text-gold">Gallery</a>
+          <a href="#contact" class="nav-link text-sm text-white/80 hover:text-gold">Contact</a>
+        </div>
+
+        <!-- CTA + Hamburger -->
+        <div class="flex items-center gap-4">
+          <a id="nav-book-btn" href="#" class="hidden sm:inline-flex btn-gold text-sm !py-2.5 !px-6">
+            <i class="fa-solid fa-calendar-check"></i> Book Now
+          </a>
+          <button id="menu-toggle" class="lg:hidden text-white text-2xl" aria-label="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ MOBILE MENU ═══════════════ -->
+  <div id="mobile-menu" class="mobile-menu">
+    <button id="menu-close" class="absolute top-6 right-6 text-white text-3xl">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <a href="#hero" class="mobile-nav-link">Home</a>
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#rooms" class="mobile-nav-link">Rooms</a>
+    <a href="#dining" class="mobile-nav-link">Dining</a>
+    <a href="#party-hall" class="mobile-nav-link">Events</a>
+    <a href="#gallery" class="mobile-nav-link">Gallery</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <a id="mobile-book-btn" href="#" class="btn-gold mt-4">Book Now</a>
+  </div>
+
+  <!-- ═══════════════ HERO SECTION ═══════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Background -->
+    <div id="hero-bg" class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image:url('images/dining-area.jpg')"></div>
+    <div class="hero-overlay absolute inset-0"></div>
+
+    <!-- Content -->
+    <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+      <!-- Decorative Line -->
+      <div class="animate-fade-in-up flex items-center justify-center gap-4 mb-6">
+        <div class="w-12 h-px bg-gold/50"></div>
+        <i class="fa-solid fa-utensils text-gold text-sm"></i>
+        <div class="w-12 h-px bg-gold/50"></div>
+      </div>
+
+      <h1 class="animate-fade-in-up animate-delay-1 hero-title font-heading text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-4">
+        <span class="gold-text">Champaran</span><br />
+        <span class="text-white">Villa</span>
+      </h1>
+
+      <p class="animate-fade-in-up animate-delay-2 text-gold/80 tracking-[6px] uppercase text-sm sm:text-base mb-3">
+        Hotel & Restaurant
+      </p>
+
+      <p id="hero-tagline" class="animate-fade-in-up animate-delay-2 text-xl sm:text-2xl text-white/70 font-light mb-10 font-heading italic">
+        Stay · Dine · Celebrate
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="animate-fade-in-up animate-delay-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a id="hero-btn-room" href="#" class="btn-gold text-base">
+          <i class="fa-solid fa-bed"></i> Book a Room
+        </a>
+        <a id="hero-btn-table" href="#" class="btn-outline-gold text-base">
+          <i class="fa-solid fa-utensils"></i> Reserve a Table
+        </a>
+        <a id="hero-btn-party" href="#" class="btn-outline-gold text-base">
+          <i class="fa-solid fa-champagne-glasses"></i> Book Party Hall
+        </a>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="animate-fade-in-up animate-delay-4 mt-16 animate-float">
+        <a href="#about" class="text-gold/50 hover:text-gold transition-colors">
+          <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ABOUT SECTION ═══════════════ -->
+  <section id="about" class="py-20 md:py-28 bg-dark relative overflow-hidden">
+    <!-- Decorative corner -->
+    <div class="absolute top-0 right-0 w-64 h-64 bg-gold/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+        <!-- Image -->
+        <div data-aos="fade-right" class="relative">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+            <img id="about-image" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800&q=80"
+                 alt="Champaran Villa Grand Lobby with elegant lighting and luxurious décor" class="w-full h-[400px] md:h-[500px] object-cover" loading="lazy" />
+          </div>
+          <!-- Floating Stats Card -->
+          <div class="absolute -bottom-6 right-2 sm:-right-6 md:bottom-8 md:-right-8 glass rounded-xl p-4 sm:p-6 gold-border-gradient max-w-[220px] sm:max-w-none">
+            <div id="stats-mini" class="grid grid-cols-2 gap-4">
+              <!-- JS populated -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div data-aos="fade-left">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-px bg-gold"></div>
+            <span class="text-gold text-sm tracking-[3px] uppercase">Welcome to</span>
+          </div>
+
+          <h2 class="section-title font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-6">
+            <span class="gold-text">Champaran Villa</span>
+          </h2>
+
+          <p id="about-text" class="text-white/70 text-lg leading-relaxed mb-8">
+            Experience the perfect blend of luxury, comfort, and authentic Champaran hospitality at our boutique hotel and restaurant in the heart of Lucknow. Nestled in the vibrant Gomtinagar area, we offer an unparalleled experience of warmth, world-class cuisine, and elegant living.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-bed text-gold"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Luxury Stay</h4>
+                <p class="text-white/50 text-sm">Premium rooms & suites</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-utensils text-gold"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Fine Dining</h4>
+                <p class="text-white/50 text-sm">Authentic Champaran cuisine</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-champagne-glasses text-gold"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Grand Events</h4>
+                <p class="text-white/50 text-sm">Celebrate in style</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#rooms" class="btn-gold">
+            Explore Our Rooms <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ROOMS SECTION ═══════════════ -->
+  <section id="rooms" class="py-20 md:py-28 bg-dark-secondary relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center mb-16" data-aos="fade-up">
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <div class="w-10 h-px bg-gold"></div>
+          <span class="text-gold text-sm tracking-[3px] uppercase">Accommodation</span>
+          <div class="w-10 h-px bg-gold"></div>
+        </div>
+        <h2 class="section-title font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <span class="gold-text">Deluxe Room</span>
+        </h2>
+        <p class="text-white/60 text-lg max-w-2xl mx-auto">
+          Unwind in our thoughtfully designed premium Deluxe Room, where comfort meets elegance for an unforgettable stay.
+        </p>
+        <div class="section-divider mt-6"></div>
+      </div>
+
+      <!-- Rooms Grid (JS populated) -->
+      <div id="rooms-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- JS renders room cards here -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ DINING / MENU SECTION ═══════════════ -->
+  <section id="dining" class="py-20 md:py-28 bg-dark relative">
+    <div class="absolute top-0 left-0 w-96 h-96 bg-gold/3 rounded-full -translate-y-1/2 -translate-x-1/2 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Section Header -->
+      <div class="text-center mb-12" data-aos="fade-up">
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <div class="w-10 h-px bg-gold"></div>
+          <span class="text-gold text-sm tracking-[3px] uppercase">Our Menu</span>
+          <div class="w-10 h-px bg-gold"></div>
+        </div>
+        <h2 class="section-title font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <span class="gold-text">Exquisite Dining</span>
+        </h2>
+        <p class="text-white/60 text-lg max-w-2xl mx-auto">
+          Savor the authentic flavors of Champaran — from signature curries to royal biryanis, every dish tells a story.
+        </p>
+        <div class="section-divider mt-6"></div>
+      </div>
+
+      <!-- Dining Ambiance Showcase -->
+      <div class="max-w-5xl mx-auto mb-12 rounded-2xl overflow-hidden shadow-2xl gold-border-gradient relative card-image-zoom" data-aos="fade-up">
+        <img src="images/dining-area.jpg" alt="Champaran Villa Courtyard Dining Area" class="w-full h-[260px] sm:h-[340px] object-cover" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-dark/90 via-dark/20 to-transparent flex items-end p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between w-full gap-4">
+            <div>
+              <span class="text-gold text-xs uppercase tracking-[3px]">Open-Air & Indoor Seating</span>
+              <h3 class="font-heading text-xl sm:text-2xl font-bold text-white mt-1">Courtyard Dining Experience</h3>
+            </div>
+            <span class="glass rounded-full px-4 py-1.5 text-gold text-xs sm:text-sm font-medium self-start sm:self-auto">
+              <i class="fa-solid fa-utensils mr-1.5"></i> Freshly Prepared Daily
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Category Tabs -->
+      <div class="flex justify-center mb-10 overflow-x-auto pb-2 -mx-4 px-4" data-aos="fade-up" data-aos-delay="100">
+        <div id="menu-tabs" class="flex gap-2 sm:gap-4">
+          <!-- JS populated -->
+        </div>
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 transition-all duration-300 ease-out" data-aos="fade-up" data-aos-delay="200">
+        <!-- JS populated -->
+      </div>
+
+      <!-- Reserve CTA -->
+      <div class="text-center mt-12" data-aos="fade-up">
+        <a id="dining-reserve-btn" href="#" class="btn-gold text-lg">
+          <i class="fa-solid fa-utensils"></i> Reserve a Table
+        </a>
+        <p class="text-white/40 text-sm mt-3">
+          <i class="fa-solid fa-clock"></i>
+          <span id="dining-hours">Open daily · 11:00 AM – 11:00 PM</span>
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ PARTY HALL SECTION ═══════════════ -->
+  <section id="party-hall" class="py-20 md:py-28 bg-dark-secondary relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center mb-16" data-aos="fade-up">
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <div class="w-10 h-px bg-gold"></div>
+          <span class="text-gold text-sm tracking-[3px] uppercase">Celebrations</span>
+          <div class="w-10 h-px bg-gold"></div>
+        </div>
+        <h2 class="section-title font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <span class="gold-text" id="hall-title">The Grand Hall</span>
+        </h2>
+        <p id="hall-desc" class="text-white/60 text-lg max-w-2xl mx-auto">
+          An exquisite banquet hall designed for memorable celebrations.
+        </p>
+        <div class="section-divider mt-6"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+        <!-- Image -->
+        <div data-aos="fade-right" class="relative rounded-2xl overflow-hidden shadow-2xl card-image-zoom">
+          <img id="hall-image" src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800&q=80"
+               alt="Party Hall" class="w-full h-[350px] md:h-[450px] object-cover" />
+          <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-dark to-transparent h-24"></div>
+          <!-- Capacity Badge -->
+          <div class="absolute top-6 right-6 glass rounded-full px-4 py-2 text-sm text-gold font-semibold">
+            <i class="fa-solid fa-users mr-1"></i> <span id="hall-capacity-badge">50 – 200 Guests</span>
+          </div>
+        </div>
+
+        <!-- Details -->
+        <div data-aos="fade-left">
+          <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="glass rounded-xl p-5 gold-border-gradient">
+              <i class="fa-solid fa-users text-gold text-2xl mb-2"></i>
+              <h4 class="text-white font-semibold">Capacity</h4>
+              <p id="hall-capacity" class="text-gold text-sm">50 – 200 Guests</p>
+            </div>
+            <div class="glass rounded-xl p-5 gold-border-gradient">
+              <i class="fa-solid fa-indian-rupee-sign text-gold text-2xl mb-2"></i>
+              <h4 class="text-white font-semibold">Starting From</h4>
+              <p id="hall-price" class="text-gold text-sm">₹15,000</p>
+            </div>
+          </div>
+
+          <h3 class="font-heading text-xl text-white font-semibold mb-4">Features</h3>
+          <div id="hall-features" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+            <!-- JS populated -->
+          </div>
+
+          <h3 class="font-heading text-xl text-white font-semibold mb-4">Perfect For</h3>
+          <div id="hall-events" class="flex flex-wrap gap-2 mb-8">
+            <!-- JS populated -->
+          </div>
+
+          <a id="hall-book-btn" href="#" class="btn-gold text-base">
+            <i class="fa-solid fa-champagne-glasses"></i> Book for Your Event
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ GALLERY SECTION ═══════════════ -->
+  <section id="gallery" class="py-20 md:py-28 bg-dark relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center mb-16" data-aos="fade-up">
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <div class="w-10 h-px bg-gold"></div>
+          <span class="text-gold text-sm tracking-[3px] uppercase">Visual Tour</span>
+          <div class="w-10 h-px bg-gold"></div>
+        </div>
+        <h2 class="section-title font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <span class="gold-text">Our Gallery</span>
+        </h2>
+        <p class="text-white/60 text-lg max-w-2xl mx-auto">
+          A glimpse into the luxurious world of Champaran Villa.
+        </p>
+        <div class="section-divider mt-6"></div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- JS populated -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ TESTIMONIALS SECTION ═══════════════ -->
+  <section id="testimonials" class="py-20 md:py-28 bg-dark-secondary relative overflow-hidden">
+    <div class="absolute bottom-0 right-0 w-64 h-64 bg-gold/5 rounded-full translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+      <!-- Section Header -->
+      <div class="text-center mb-16" data-aos="fade-up">
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <div class="w-10 h-px bg-gold"></div>
+          <span class="text-gold text-sm tracking-[3px] uppercase">Testimonials</span>
+          <div class="w-10 h-px bg-gold"></div>
+        </div>
+        <h2 class="section-title font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <span class="gold-text">What Our Guests Say</span>
+        </h2>
+        <div class="section-divider mt-6"></div>
+      </div>
+
+      <!-- Testimonials Grid -->
+      <div id="testimonials-grid" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- JS populated -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONTACT SECTION ═══════════════ -->
+  <section id="contact" class="py-20 md:py-28 bg-dark relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="text-center mb-16" data-aos="fade-up">
+        <div class="flex items-center justify-center gap-3 mb-4">
+          <div class="w-10 h-px bg-gold"></div>
+          <span class="text-gold text-sm tracking-[3px] uppercase">Get in Touch</span>
+          <div class="w-10 h-px bg-gold"></div>
+        </div>
+        <h2 class="section-title font-heading text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
+          <span class="gold-text">Contact Us</span>
+        </h2>
+        <div class="section-divider mt-6"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-8">
+
+        <!-- Contact Info -->
+        <div data-aos="fade-right" class="space-y-6">
+          <div class="glass rounded-xl p-6 gold-border-gradient">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-location-dot text-gold text-lg"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white mb-1">Address</h4>
+                <p id="contact-address" class="text-white/60 text-sm leading-relaxed"></p>
+                <a id="contact-map-link" href="#" target="_blank" class="text-gold text-sm hover:underline mt-1 inline-block">
+                  <i class="fa-solid fa-directions"></i> Get Directions
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-xl p-6 gold-border-gradient">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-phone text-gold text-lg"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white mb-1">Phone</h4>
+                <a id="contact-phone" href="tel:+919839478668" class="text-white/60 text-sm hover:text-gold transition-colors"></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-xl p-6 gold-border-gradient">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-envelope text-gold text-lg"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white mb-1">Email</h4>
+                <a id="contact-email" href="mailto:info@champaranvilla.com" class="text-white/60 text-sm hover:text-gold transition-colors"></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-xl p-6 gold-border-gradient">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-lg bg-gold/10 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-clock text-gold text-lg"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white mb-1">Hours</h4>
+                <p class="text-white/60 text-sm"><span class="text-white/80">Restaurant:</span> <span id="contact-hours-wd"></span></p>
+                <p class="text-white/60 text-sm"><span class="text-white/80">Breakfast:</span> <span id="contact-hours-bf"></span></p>
+                <p class="text-white/60 text-sm"><span class="text-white/80">Check-in:</span> <span id="contact-hours-ci"></span> · <span class="text-white/80">Check-out:</span> <span id="contact-hours-co"></span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div data-aos="fade-up" class="lg:col-span-1 rounded-2xl overflow-hidden shadow-2xl gold-border-gradient min-h-[400px]">
+          <iframe id="contact-map" src="" width="100%" height="100%" style="border:0; min-height:400px;"
+                  allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  title="Champaran Villa Location"></iframe>
+        </div>
+
+        <!-- Contact Form -->
+        <div data-aos="fade-left">
+          <form id="contact-form" class="glass rounded-xl p-6 md:p-8 gold-border-gradient space-y-5">
+            <h3 class="font-heading text-xl text-gold font-semibold mb-2">Send us a Message</h3>
+
+            <div>
+              <label class="text-white/70 text-sm mb-1 block">Your Name</label>
+              <input type="text" id="form-name" required placeholder="Enter your name"
+                     class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 focus:border-gold focus:outline-none transition-colors" />
+            </div>
+
+            <div>
+              <label class="text-white/70 text-sm mb-1 block">Phone Number</label>
+              <input type="tel" id="form-phone" required placeholder="Your phone number"
+                     class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 focus:border-gold focus:outline-none transition-colors" />
+            </div>
+
+            <div>
+              <label class="text-white/70 text-sm mb-1 block">I'm interested in</label>
+              <select id="form-interest"
+                      class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white focus:border-gold focus:outline-none transition-colors">
+                <option value="general" class="bg-dark">General Inquiry</option>
+                <option value="room" class="bg-dark">Room Booking</option>
+                <option value="dining" class="bg-dark">Table Reservation</option>
+                <option value="party" class="bg-dark">Party Hall Booking</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="text-white/70 text-sm mb-1 block">Message</label>
+              <textarea id="form-message" rows="3" placeholder="Tell us more..."
+                        class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/30 focus:border-gold focus:outline-none transition-colors resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="btn-gold w-full justify-center text-base">
+              <i class="fa-brands fa-whatsapp text-lg"></i> Send via WhatsApp
+            </button>
+            <p class="text-white/30 text-xs text-center">Your message will be sent to us via WhatsApp</p>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="bg-dark-secondary border-t border-white/5 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-gold-dark to-gold flex items-center justify-center font-heading font-bold text-dark text-lg">CV</div>
+            <div>
+              <h3 class="text-lg font-heading font-bold text-gold">Champaran Villa</h3>
+              <p class="text-[10px] tracking-[3px] uppercase text-gold/60">Hotel & Restaurant</p>
+            </div>
+          </div>
+          <p id="footer-desc" class="text-white/50 text-sm leading-relaxed mb-4"></p>
+          <!-- Social Links -->
+          <div id="footer-social" class="flex gap-3">
+            <!-- JS populated -->
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-heading text-gold font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="#about" class="text-white/50 text-sm hover:text-gold transition-colors">About Us</a></li>
+            <li><a href="#rooms" class="text-white/50 text-sm hover:text-gold transition-colors">Rooms & Suites</a></li>
+            <li><a href="#dining" class="text-white/50 text-sm hover:text-gold transition-colors">Restaurant & Menu</a></li>
+            <li><a href="#party-hall" class="text-white/50 text-sm hover:text-gold transition-colors">Party Hall</a></li>
+            <li><a href="#gallery" class="text-white/50 text-sm hover:text-gold transition-colors">Gallery</a></li>
+            <li><a href="#contact" class="text-white/50 text-sm hover:text-gold transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-heading text-gold font-semibold mb-4">Contact</h4>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-2 text-white/50 text-sm">
+              <i class="fa-solid fa-location-dot text-gold/60 mt-0.5"></i>
+              <span id="footer-address"></span>
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-phone text-gold/60"></i>
+              <a id="footer-phone" href="#" class="text-white/50 text-sm hover:text-gold transition-colors"></a>
+            </li>
+            <li class="flex items-center gap-2">
+              <i class="fa-solid fa-envelope text-gold/60"></i>
+              <a id="footer-email" href="#" class="text-white/50 text-sm hover:text-gold transition-colors"></a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Platforms -->
+        <div>
+          <h4 class="font-heading text-gold font-semibold mb-4">Find Us On</h4>
+          <div id="footer-platforms" class="flex flex-wrap gap-3">
+            <!-- JS populated -->
+          </div>
+          <div class="mt-6">
+            <h4 class="font-heading text-gold font-semibold mb-3">Timings</h4>
+            <p class="text-white/50 text-sm"><i class="fa-solid fa-clock text-gold/60 mr-1"></i> <span id="footer-hours"></span></p>
+            <p class="text-white/50 text-sm mt-1"><i class="fa-solid fa-sun text-gold/60 mr-1"></i> Breakfast: <span id="footer-breakfast"></span></p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Divider & Copyright -->
+      <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-white/30 text-sm">
+          © <span id="footer-year"></span> Champaran Villa Hotel & Restaurant. All rights reserved.
+        </p>
+        <p class="text-white/20 text-xs">
+          Crafted with <i class="fa-solid fa-heart text-gold/50"></i> for exceptional hospitality
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ═══════════════ WHATSAPP FLOAT ═══════════════ -->
+  <a id="whatsapp-float" href="#" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp text-white text-3xl"></i>
+  </a>
+
+  <!-- ═══════════════ LIGHTBOX MODAL ═══════════════ -->
+  <div id="lightbox" class="lightbox">
+    <button id="lightbox-close" class="absolute top-6 right-6 text-white/70 hover:text-white text-3xl z-10 transition-colors">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+    <button id="lightbox-prev" class="absolute left-4 md:left-8 text-white/50 hover:text-gold text-3xl z-10 transition-colors">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+    <button id="lightbox-next" class="absolute right-4 md:right-8 text-white/50 hover:text-gold text-3xl z-10 transition-colors">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+    <img id="lightbox-img" src="" alt="" class="max-w-[90vw] max-h-[85vh] object-contain rounded-lg" />
+    <p id="lightbox-caption" class="absolute bottom-6 text-white/70 text-sm font-heading"></p>
+  </div>
+
+  <!-- ═══════════════ SCRIPTS ═══════════════ -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
