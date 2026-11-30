@@ -54,7 +54,7 @@ const CONFIG = {
 
   // ───── ANNOUNCEMENT BANNER ─────
   announcement: {
-    enabled: true,
+    enabled: false,
     text: "🎉 Grand Inauguration — 29th November 2026! Join us for a celebration of luxury & hospitality.",
     link: "#contact",
   },
