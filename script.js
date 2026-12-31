@@ -34,6 +34,7 @@ function populateAll() {
   populateSEO();
   populateHero();
   populateAbout();
+  populateOffers();
   populateRooms();
   populateMenu();
   populatePartyHall();
@@ -104,6 +105,104 @@ function populateAbout() {
       )
       .join("");
   }
+}
+
+// ── Special Offers ──
+function populateOffers() {
+  const section = document.getElementById("offers");
+  const navLink = document.getElementById("nav-offers-link");
+  const mobileLink = document.getElementById("mobile-offers-link");
+
+  if (!CONFIG.offers || !CONFIG.offers.enabled || !CONFIG.offers.items?.length) {
+    if (section) section.style.display = "none";
+    if (navLink) navLink.style.display = "none";
+    if (mobileLink) mobileLink.style.display = "none";
+    return;
+  }
+
+  setText("offers-subtitle", CONFIG.offers.subtitle);
+  setText("offers-title", CONFIG.offers.title);
+  setText("offers-desc", CONFIG.offers.description);
+
+  const grid = document.getElementById("offers-grid");
+  if (!grid) return;
+
+  grid.innerHTML = CONFIG.offers.items
+    .map(
+      (offer, i) => `
+    <div class="card-hover glass rounded-2xl p-7 gold-border-gradient flex flex-col justify-between relative overflow-hidden ${
+      offer.featured ? "ring-1 ring-gold/40 shadow-[0_0_40px_rgba(212,175,55,0.12)]" : ""
+    }" data-aos="fade-up" data-aos-delay="${i * 100}">
+
+      <div>
+        <!-- Top Badge & Discount -->
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full ${
+            offer.featured
+              ? "bg-gradient-to-r from-gold-dark to-gold text-dark"
+              : "bg-gold/10 text-gold border border-gold/25"
+          }">
+            <i class="fa-solid ${offer.icon || "fa-sparkles"}"></i> ${offer.badge}
+          </span>
+          <span class="text-gold font-heading font-bold text-lg">${offer.discount}</span>
+        </div>
+
+        <!-- Title & Description -->
+        <h3 class="font-heading text-2xl font-bold text-white mb-3">${offer.title}</h3>
+        <p class="text-white/60 text-sm leading-relaxed mb-6">${offer.description}</p>
+      </div>
+
+      <div>
+        <!-- Promo Code & Validity -->
+        <div class="flex items-center justify-between gap-3 bg-white/[0.03] border border-dashed border-gold/30 rounded-xl px-4 py-3 mb-5">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-white/40 block">Promo Code</span>
+            <span class="font-mono font-bold text-gold tracking-wider text-sm">${offer.code || "DIRECT"}</span>
+          </div>
+          ${
+            offer.code
+              ? `<button type="button" onclick="copyPromoCode('${offer.code}', this)"
+                  class="text-xs text-white/70 hover:text-gold bg-white/5 hover:bg-gold/10 border border-white/10 rounded-lg px-3 py-1.5 transition-all">
+                  <i class="fa-regular fa-copy mr-1"></i> Copy
+                </button>`
+              : ""
+          }
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-white/40 mb-5">
+          <span><i class="fa-regular fa-calendar mr-1 text-gold/70"></i> ${offer.validTill}</span>
+          <span>T&C Apply</span>
+        </div>
+
+        <button type="button" onclick="claimOffer(${i})" class="btn-gold w-full justify-center text-sm">
+          <i class="fa-brands fa-whatsapp text-base"></i> Claim Offer
+        </button>
+      </div>
+    </div>
+  `
+    )
+    .join("");
+}
+
+function copyPromoCode(code, btn) {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(code).catch(() => {});
+  }
+  const original = btn.innerHTML;
+  btn.innerHTML = '<i class="fa-solid fa-check text-gold mr-1"></i> Copied';
+  setTimeout(() => {
+    btn.innerHTML = original;
+  }, 1800);
+}
+
+function claimOffer(index) {
+  const offer = CONFIG.offers?.items?.[index];
+  if (!offer) return;
+  const message =
+    offer.whatsappMessage ||
+    `Hi! I'd like to claim the *${offer.title}* (${offer.discount}) at Champaran Villa.`;
+  const url = `https://wa.me/${CONFIG.contact.whatsapp}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
 }
 
 // ── Rooms ──
@@ -525,7 +624,7 @@ function initNavbar() {
 }
 
 function highlightActiveNav() {
-  const sections = ["about", "rooms", "dining", "party-hall", "gallery", "contact"];
+  const sections = ["about", "offers", "rooms", "dining", "party-hall", "gallery", "contact"];
   const scrollPos = window.scrollY + 200;
 
   sections.forEach((id) => {

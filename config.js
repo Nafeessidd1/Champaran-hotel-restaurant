@@ -59,6 +59,56 @@ const CONFIG = {
     link: "#contact",
   },
 
+  // ───── SPECIAL OFFERS (New Year, Festive & Seasonal Deals) ─────
+  offers: {
+    enabled: true,
+    subtitle: "Festive & Seasonal Deals",
+    title: "Special Offers",
+    description:
+      "Celebrate New Year & special occasions with exclusive packages on stays, dining, and events.",
+    items: [
+      {
+        badge: "New Year Special",
+        icon: "fa-champagne-glasses",
+        discount: "Flat 20% OFF",
+        title: "New Year Stay & Dine Package",
+        description:
+          "Book our Deluxe Room this New Year week and enjoy 20% off your stay plus complimentary morning breakfast for two.",
+        code: "NEWYEAR2027",
+        validTill: "Valid till 5th Jan 2027",
+        featured: true,
+        whatsappMessage:
+          "Hi! I'd like to claim the *New Year Stay & Dine Package (20% OFF)* with code *NEWYEAR2027* at Champaran Villa. 🏨🎉",
+      },
+      {
+        badge: "Dining Offer",
+        icon: "fa-utensils",
+        discount: "15% OFF + Dessert",
+        title: "New Year Family Feast",
+        description:
+          "Reserve a table for 4 or more guests and get 15% off your total dining bill along with a complimentary dessert.",
+        code: "FEAST15",
+        validTill: "Valid till 10th Jan 2027",
+        featured: false,
+        whatsappMessage:
+          "Hi! I'd like to reserve a table using the *New Year Family Feast (15% OFF + Dessert)* offer (code *FEAST15*). 🍽️✨",
+      },
+      {
+        badge: "Celebration Deal",
+        icon: "fa-gift",
+        discount: "Save ₹3,000",
+        title: "Grand Hall Party Package",
+        description:
+          "Book The Grand Hall for New Year parties, birthdays, or corporate get-togethers and get ₹3,000 off on hall & décor.",
+        code: "PARTY2027",
+        validTill: "Valid for Jan 2027 bookings",
+        featured: false,
+        whatsappMessage:
+          "Hi! I'm interested in the *Grand Hall Party Package (Save ₹3,000)* with code *PARTY2027*. Please share availability. 🎉",
+      },
+    ],
+  },
+
   // ───── ROOMS ─────
   rooms: [
     {
